@@ -7,8 +7,14 @@ import TechList from './TechList.jsx'
 
 function FlagshipProject({ project }) {
   return (
-    <article className="relative mt-16 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6">
-      <div className="lg:col-span-12 lg:max-w-2xl">
+    // Hover lifts the panel onto the `ink-raised` tone and firms up the
+    // hairline: a flat surface shift, no shadow or radius.
+    <article className="relative border border-white/5 p-6 transition-colors hover:border-white/15 hover:bg-ink-raised sm:p-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-10">
+      <div
+        className={
+          project.heroImage ? 'lg:col-span-7' : 'lg:col-span-12 lg:max-w-2xl'
+        }
+      >
         <div className="flex flex-wrap items-center gap-4">
           <span className="border border-accent/30 px-2 py-0.5 font-mono text-[11px] uppercase tracking-widest text-accent-light">
             {STATUS_LABELS[project.status] ?? project.status}
@@ -70,6 +76,29 @@ function FlagshipProject({ project }) {
         </div>
       </div>
 
+      {/* Real capture of the project's own demo, framed with the same
+          corner ticks as the hero portrait. Projects with no real capture
+          render nothing here — no empty frame. */}
+      {project.heroImage && (
+        <div className="relative mt-10 lg:col-span-5 lg:mt-1">
+          <img
+            src={project.heroImage}
+            alt={`Screenshot of ${project.name}`}
+            width="1440"
+            height="900"
+            loading="lazy"
+            className="aspect-[16/10] w-full border border-white/10 object-cover object-top"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-2 -top-2 h-4 w-4 border-l border-t border-accent-light/70"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-2 -right-2 h-4 w-4 border-b border-r border-white/25"
+          />
+        </div>
+      )}
     </article>
   )
 }
@@ -89,9 +118,11 @@ export default function FeaturedProjects() {
           title="Featured projects"
         />
 
-        {projects.map((project) => (
-          <FlagshipProject key={project.slug} project={project} />
-        ))}
+        <div className="mt-16 space-y-8">
+          {projects.map((project) => (
+            <FlagshipProject key={project.slug} project={project} />
+          ))}
+        </div>
       </div>
     </section>
   )

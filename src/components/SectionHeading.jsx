@@ -19,6 +19,8 @@ export default function SectionHeading({ index, eyebrow, title, description }) {
         <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
           {title}
         </h2>
+        {/* Short accent hairline under the title. */}
+        <span aria-hidden="true" className="mt-5 block h-px w-12 bg-accent" />
         {description && (
           <p className="mt-4 max-w-2xl text-base text-slate-400 sm:text-lg">
             {description}

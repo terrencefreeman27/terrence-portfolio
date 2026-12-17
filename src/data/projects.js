@@ -10,11 +10,9 @@
 //                 anywhere; it runs on your own machine (e.g. Docker Compose).
 //   stack       — array of tech/service tags
 //   links       — { demo, repo } — either may be null
-//   heroImage   — placeholder for now (no real asset yet)
-//                 that have a real architecture diagram to show (currently
-//                 just CloudMart). Omitted/false means the featured-projects
-//                 layout skips that visual entirely rather than showing a
-//                 diagram that doesn't apply.
+//   heroImage   — path to a real screenshot captured from the project's own
+//                 demo (public/projects/). null means no real capture exists,
+//                 and the featured-projects layout shows no image or frame.
 //   caseStudy   — { sections: [{ id, title, body }] }, structured content for
 //                 the case-study route. A section may use `table: { headers,
 //                 rows }` instead of `body` when tabular data is a more
@@ -62,7 +60,7 @@ export const projects = [
       demo: 'https://d3u41r8pyeqew9.cloudfront.net',
       repo: 'https://github.com/terrencefreeman27/cloudmart-aws',
     },
-    heroImage: null,
+    heroImage: '/projects/cloudmart.jpg',
     caseStudy: {
       sections: [
         {
@@ -165,7 +163,7 @@ export const projects = [
       demo: 'https://bellementimontessorihollywood.com',
       repo: 'https://github.com/terrencefreeman27/belle-mont-montessori',
     },
-    heroImage: null,
+    heroImage: '/projects/belle-mont-montessori.jpg',
     caseStudy: {
       sections: [
         {
@@ -197,78 +195,38 @@ export const projects = [
     },
   },
   {
-    slug: 'aws-architecture-assistant',
-    name: 'AWS Architecture Design Assistant',
+    slug: 'project-status-mcp',
+    name: 'Project Status MCP Server',
     tagline:
-      'An MVP workbench that turns plain-language business requirements into a reviewable AWS architecture plan and diagram — asking follow-up questions instead of guessing.',
+      'A Python MCP server that lets AI assistants report Jira project status to Google Sheets and Slack, with no write until a human approves it.',
     summary:
-      'Built as an MVP on 2026-10-01, the assistant collects requirements, asks follow-up questions when something important is missing, and only then produces a structured plan: components, data flow, assumptions, Well-Architected considerations, alternatives, and a diagram drawn with the official AWS Architecture Icons, plus a downloadable Markdown report and a shareable link. Plans come from a deterministic demo planner covering five sample scenarios; output is schema-validated, limited to a 46-service catalog, and cites only a curated registry of official AWS documentation. It is a planning aid, not a provisioning tool — it never touches an AWS account and never calls its plans production-ready.',
-    // Hosted demo verified generating plans on 2026-10-01 (planner runs in
-    // the browser; no backend on Vercel).
-    status: 'live-demo',
+      'Project Status MCP Server lets AI assistants report Jira project status to Google Sheets and Slack. A preview-and-approve safety model means no write happens without human sign-off. Jira REST, Google Sheets, and Slack API adapters are swappable, so tools like Asana or Teams plug in without core changes. It is covered by 151 offline tests.',
+    status: 'runs-locally',
     stack: [
-      'React',
-      'Vite',
-      'TypeScript',
-      'Node.js',
-      'Express',
-      'Zod',
-      'Mermaid',
-      'Vitest',
-      'Playwright',
-      'AWS Well-Architected',
+      'Python',
+      'MCP',
+      'Jira REST API',
+      'Google Sheets API',
+      'Slack API',
+      'SQLite',
     ],
     links: {
-      demo: 'https://aws-architecture-assistant.vercel.app/',
-      repo: 'https://github.com/terrencefreeman27/aws-architecture-assistant',
+      demo: null,
+      repo: 'https://github.com/terrencefreeman27/project-status-mcp',
     },
-    heroImage: null,
+    heroImage: '/projects/project-status-mcp.jpg',
+    // Facts limited to the 2026-12-09 resume and the repo README.
     caseStudy: {
       sections: [
         {
           id: 'overview',
           title: 'Overview',
-          body: "The AWS Architecture Design Assistant is for someone who understands their business problem but not AWS. You describe the system you need — its purpose, existing systems, expected usage, data sensitivity, AWS Region, availability needs, budget posture, and how your team operates — and the assistant either asks focused follow-up questions or returns a reviewable architecture plan. It's an MVP, built on 2026-10-01: a React/Vite/TypeScript workbench and an Express/TypeScript API that share a single TypeScript planning pipeline. It never creates AWS resources and never asks for AWS credentials, and every plan is presented as a starting point for review, not a finished design.",
+          body: 'Project Status MCP Server is a Python MCP server that lets AI assistants report Jira project status to Google Sheets and Slack. It uses a preview-and-approve safety model, so no write happens without human sign-off. The Jira REST, Google Sheets, and Slack API adapters are swappable, so tools like Asana or Teams plug in without core changes. The project has 151 offline tests.',
         },
         {
-          id: 'how-it-works',
-          title: 'How it works',
-          body: "Requirements come first. A completeness meter shows which required answers are still missing, and while any are, the assistant returns follow-up questions — each with the reason it matters — instead of guessing at an architecture. Once requirements are complete, the plan lists the selected AWS components and what each does in the design, a step-by-step data flow, assumptions (each linked to the requirement you'd edit to correct it), open questions, security, reliability, performance, operations, and cost considerations, at least one alternative with its tradeoffs, and a high-level implementation sequence. Plans are produced by a deterministic demo planner — rules and templates, not a language model — covering five reviewed patterns, each with a one-click sample: a basic web application, an integration between existing systems (CRM to on-premises ERP), an AI knowledge assistant, a data pipeline feeding reporting dashboards, and scheduled batch jobs. Editing a requirement marks the plan stale until it's regenerated, and the result visibly changes: saying the team already runs containers, for example, turns the serverless web-app design into ALB + ECS Fargate + RDS. Anything outside the five patterns gets a question rather than a design. Where an alternative can be expressed as a different answer, such as running the backend in containers or a long nightly job on ECS Fargate instead of Lambda, the assistant plans it too and draws it as its own diagram, with an added/removed component list computed by comparing the two validated plans and a one-click option to switch to it; alternatives it can't express that way stay text-only and say why. The questions are written in plain language (\"How much downtime is acceptable?\" rather than \"availability and recovery\"), and most can be answered \"Not sure\": the planner then applies a documented conservative default and lists it as an assumption with a link to change it. Data sensitivity, for example, defaults to confidential, never public. Requirements autosave in the browser, a share link carries them in the URL fragment so they never reach a server, and the whole plan exports as a Markdown design document whose sources come only from the curated registry.",
-        },
-        {
-          id: 'staying-honest',
-          title: 'Keeping the output honest',
-          table: {
-            headers: ['Rule', 'How it is enforced'],
-            rows: [
-              [
-                'Structured data, not free-form diagrams',
-                'Plans are JSON validated against a Zod schema. The app generates the Mermaid diagram itself from validated nodes and connections, with labels reduced to a safe character set; duplicate ids, dangling connections, self-loops, or free-form diagram text are rejected and no diagram is drawn. Diagrams export as SVG.',
-              ],
-              [
-                'Supported services only',
-                'A catalog of 46 AWS services. Anything outside it is removed from the diagram and reported as a validation warning.',
-              ],
-              [
-                'No fabricated citations',
-                'Plans may only cite ids from a curated registry of 61 official AWS documentation pages, including the Well-Architected Framework and its pillars. Unknown ids are stripped, and a claim left with no source is relabelled as an assumption.',
-              ],
-              [
-                "No confident answers it can't back up",
-                'Requests for exact costs, compliance determinations, "production-ready" designs or guaranteed uptime, and other clouds produce explicit cautions. Cost is described as drivers and tradeoffs, with links to AWS Pricing Calculator and AWS Budgets documentation — never dollar figures.',
-              ],
-            ],
-          },
-        },
-        {
-          id: 'testing',
-          title: 'Testing',
-          body: "316 Vitest unit and API tests, run with no network access and no model calls. They check that incomplete requirements return questions and no plan; that out-of-catalog services are removed and flagged; that invalid diagram data is rejected, including through the HTTP API, which returns 422; that guardrail topics produce cautions, and that plans contain no dollar figures and never claim to be production-ready; that every citation is a real registry entry across all 1,728 combinations of the main requirement options for the three scenarios; that generated Mermaid parses with Mermaid itself, including labels containing hostile text; that the same input always produces the same plan; that the in-browser planner returns exactly what the API returns for all three samples; that the production bundle contains no model-provider code or API-key names; that tampered, oversized, or schema-invalid share links are rejected safely; that user text can't break the structure of the exported report; and that a \"Not sure\" answer never produces a less protective design than an explicit one. A separate browser script, driven by Playwright, loads each sample, edits and regenerates a plan, exports the SVG, exercises the follow-up-question and guardrail paths, fails on console errors, checks for horizontal overflow at 1440, 1024, and 390 px, and captures screenshots. A GitHub Actions workflow runs typecheck, tests, build, and a dependency audit on every push.",
-        },
-        {
-          id: 'status-limitations',
-          title: 'Status & limitations',
-          body: "This is an MVP, not a finished product. The hosted demo runs the deterministic planner entirely in the browser, with no backend and no credentials; locally, the same planner also runs behind the Express API. Scope is deliberately narrow: AWS only, single-Region designs, five patterns. It gives no cost estimates, makes no compliance determinations, doesn't design multi-Region disaster recovery, and doesn't check Region or model availability — it states those as assumptions to confirm. Citations point to overview pages that support the general practice cited, not every detail of a specific design, and there's no persistence or sign-in: requirements live in the browser tab. The planner sits behind a provider interface, and an optional server-side Anthropic Claude provider exists behind two environment variables, held to the same schema, catalog, citation, and guardrail checks. It is off by default, has not been exercised against the live API, and the tests never call it — everything described above runs on the deterministic demo planner.",
+          id: 'tools',
+          title: 'Tools',
+          body: 'The server exposes four tools: list_projects, get_project_status, preview_status_update, and confirm_action. Demo mode needs no API keys.',
         },
       ],
     },

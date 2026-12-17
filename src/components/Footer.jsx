@@ -109,9 +109,22 @@ export default function Footer() {
             </li>
           </ul>
         </div>
-        <p className="mt-12 border-t border-white/10 pt-6 text-xs text-slate-400">
-          &copy; {new Date().getFullYear()} Terrence Freeman.
-        </p>
+        <div className="mt-12 flex items-center justify-between gap-6 border-t border-white/10 pt-6">
+          <p className="text-xs text-slate-400">
+            &copy; {new Date().getFullYear()} Terrence Freeman.
+          </p>
+          {/* Decorative sign-off mark in the header monogram's corner-bracket
+              grammar. Sits in the page flow (not fixed), is not a link, and
+              lifts slightly on hover unless reduced motion is requested. */}
+          <span
+            aria-hidden="true"
+            className="relative flex h-8 w-8 shrink-0 select-none items-center justify-center border border-white/20 font-mono text-[11px] font-semibold tracking-[0.05em] text-accent-light transition-[transform,border-color] hover:-translate-y-0.5 hover:border-accent/60 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+          >
+            <span className="absolute -left-px -top-px h-2 w-2 border-l border-t border-accent/60" />
+            <span className="absolute -bottom-px -right-px h-2 w-2 border-b border-r border-accent/60" />
+            TF
+          </span>
+        </div>
       </div>
     </footer>
   )
